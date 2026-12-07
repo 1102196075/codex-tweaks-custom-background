@@ -951,6 +951,13 @@
 
 /* ------------------ 设置页内容 ------------------ */
 
+/* Windows 的全页设置可嵌入不同工作区层级。用路由标记定位正文底板，
+   保留以弹窗形式打开的设置面板底色。 */
+:root[data-codex-os="win32"][data-codex-tweaks-cbgp-theme] [data-settings-panel]
+  [class~="electron:bg-surface"][class~="electron:overflow-hidden"][class~="windows:rounded-tl-lg"]:not(.settings-dialog-content) {
+  background-color: transparent !important;
+}
+
 /* 设置容器通过原生直接子层识别，首帧生效且不依赖 DOM observer。
    不用 :has(> .scrollbar-stable) 作后代控件的祖先条件：聊天切页时该
    关系选择器也会扩大样式失效范围，造成额外的整页样式重算。 */
