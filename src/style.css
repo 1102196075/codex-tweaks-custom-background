@@ -156,6 +156,19 @@
   }
 }
 
+/* 文件库的标题、搜索和分类共用吸顶页头。停在顶部时露出壁纸，
+   滚动后给标题加上随主题变化的半透明底色，遮住经过的列表文字。 */
+:root[data-codex-os="win32"][data-codex-tweaks-cbgp-theme] [data-space-browse]
+  [data-app-shell-inline-page-header] > * > [data-sticky][data-expand-search] {
+  &::before {
+    background-color: transparent !important;
+  }
+
+  &[data-scrolled]::before {
+    background-color: color-mix(in srgb, var(--color-surface) 85%, transparent) !important;
+  }
+}
+
 /* 分栏和侧边聊天有独立面板底板，新标签页另外使用 canvas 表面。 */
 :root[data-codex-tweaks-cbgp-theme] [class*="--app-shell-panel-background"],
 :root[data-codex-tweaks-cbgp-theme] [data-app-shell-tab-panel-controller],
