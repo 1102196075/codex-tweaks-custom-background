@@ -139,6 +139,23 @@
   background-color: var(--ct-cbgp-page-surface) !important;
 }
 
+/* Windows 个人资料的搜索栏和滚动区共用这层底板。 */
+:root[data-codex-os="win32"][data-codex-tweaks-cbgp-theme] [data-app-shell-main-surface="default"]
+  .bg-surface:has(> [data-profile-scroll]) {
+  background-color: transparent !important;
+}
+
+/* 项目为空时没有项目行和搜索框，仍使用同一个可展开搜索的吸顶页头。
+   页头在滚动前透出壁纸，滚动后使用原生底色遮住经过的列表文字。 */
+:root[data-codex-os="win32"][data-codex-tweaks-cbgp-theme] [data-app-shell-main-surface="default"]
+  .bg-surface.text-default:has(> .contents > [data-app-shell-inline-page-header] > * > [data-sticky][data-expand-search]) {
+  background-color: transparent !important;
+
+  & > .contents > [data-app-shell-inline-page-header] > * > [data-sticky][data-expand-search]:not([data-scrolled])::before {
+    background-color: transparent !important;
+  }
+}
+
 /* 分栏和侧边聊天有独立面板底板，新标签页另外使用 canvas 表面。 */
 :root[data-codex-tweaks-cbgp-theme] [class*="--app-shell-panel-background"],
 :root[data-codex-tweaks-cbgp-theme] [data-app-shell-tab-panel-controller],
