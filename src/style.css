@@ -145,27 +145,38 @@
   background-color: transparent !important;
 }
 
-/* 项目为空时没有项目行和搜索框，仍使用同一个可展开搜索的吸顶页头。
-   页头在滚动前透出壁纸，滚动后使用原生底色遮住经过的列表文字。 */
-:root[data-codex-os="win32"][data-codex-tweaks-cbgp-theme] [data-app-shell-main-surface="default"]
-  .bg-surface.text-default:has(> .contents > [data-app-shell-inline-page-header] > * > [data-sticky][data-expand-search]) {
-  background-color: transparent !important;
-
-  & > .contents > [data-app-shell-inline-page-header] > * > [data-sticky][data-expand-search]:not([data-scrolled])::before {
-    background-color: transparent !important;
-  }
-}
-
-/* 文件库的标题、搜索和分类共用吸顶页头。停在顶部时露出壁纸，
-   滚动后给标题加上随主题变化的半透明底色，遮住经过的列表文字。 */
-:root[data-codex-os="win32"][data-codex-tweaks-cbgp-theme] [data-space-browse]
-  [data-app-shell-inline-page-header] > * > [data-sticky][data-expand-search] {
-  &::before {
+/* Windows 的目录页共用滚动容器和吸顶页头。限制在工作区或资料空间，
+   并在弹出层边界停止匹配，避免修改对话框和菜单中的表面。 */
+@scope (:root[data-codex-os="win32"][data-codex-tweaks-cbgp-theme]) to (dialog, [role="dialog"], [role="alertdialog"], [role="menu"], [popover]) {
+  /* 项目、智能体和独立站点页直接挂载布局；GPTs 浏览页多一层技能网格。 */
+  [data-app-shell-main-surface="default"] .bg-surface.h-full.min-h-0.flex-col:has(
+    > .contents > [data-app-shell-inline-page-header],
+    > [class~="@container/skills-grid"] > .contents > [data-app-shell-inline-page-header]
+  ) {
     background-color: transparent !important;
   }
 
-  &[data-scrolled]::before {
-    background-color: color-mix(in srgb, var(--color-surface) 85%, transparent) !important;
+  :is([data-app-shell-main-surface="default"], [data-space-browse]) [data-app-shell-inline-page-header] {
+    /* 目录滚动区、正文宽度容器和站点列表分别可能绘制底色。站点空态
+       和网格使用同一层级，不依赖某一行或可选的 tabpanel 属性。 */
+    &:is(.bg-surface, .bg-surface-card),
+    & > .min-h-full.flex-col > .mx-auto.flex-1.flex-col.bg-surface,
+    & > .min-h-full.flex-col > .mx-auto.flex-1.flex-col > .mx-auto.min-h-full.flex-1.flex-col.bg-surface {
+      background-color: transparent !important;
+    }
+
+    & > .min-h-full.flex-col > [data-sticky]::before {
+      background-color: transparent !important;
+    }
+
+    & > .min-h-full.flex-col > [data-sticky][data-scrolled]::before {
+      background-color: color-mix(in srgb, var(--color-surface) 85%, transparent) !important;
+    }
+
+    /* 插件目录的扩展安装提示使用通用 aside，限定到对应搜索页和浏览器图标。 */
+    &:has(#plugins-store-page-search) aside.rounded-3xl.bg-surface:has(img.size-6[aria-hidden="true"]) {
+      background-color: var(--ct-cbgp-control-frost-surface, color-mix(in srgb, var(--color-surface) 65%, transparent)) !important;
+    }
   }
 }
 
